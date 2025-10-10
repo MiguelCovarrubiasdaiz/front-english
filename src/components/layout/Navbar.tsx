@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import {
   FiHome,
   FiCalendar,
@@ -16,23 +17,26 @@ import {
   FiUser,
   FiLogOut,
   FiMenu,
-  FiX
+  FiX,
+  FiMoon,
+  FiSun,
+  FiCheckCircle
 } from 'react-icons/fi';
 
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: FiHome },
-  { name: 'Calendar', href: '/dashboard/calendar', icon: FiCalendar },
-  { name: 'Progress', href: '/dashboard/progress', icon: FiTrendingUp },
   { name: 'Vocabulary', href: '/dashboard/vocabulary', icon: FiBook },
+  { name: 'Flashcards', href: '/dashboard/flashcards', icon: FiBook },
   { name: 'Diary', href: '/dashboard/diary', icon: FiEdit3 },
-  { name: 'Practice', href: '/dashboard/practice', icon: FiMic },
+  { name: 'Quiz', href: '/dashboard/quiz', icon: FiCheckCircle },
+  { name: 'Calendar', href: '/dashboard/calendar', icon: FiCalendar },
   { name: 'Statistics', href: '/dashboard/stats', icon: FiBarChart },
-  { name: 'Settings', href: '/dashboard/settings', icon: FiSettings },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -43,7 +47,7 @@ export default function Navbar() {
   return (
     <>
       {/* Navbar with glassmorphism effect */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 border-b border-white/20 shadow-lg">
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-gray-900/80 border-b border-white/20 dark:border-gray-700/20 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -68,7 +72,7 @@ export default function Navbar() {
                       className={`group relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                         isActive
                           ? 'text-white'
-                          : 'text-gray-700 hover:text-blue-600'
+                          : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
                       }`}
                     >
                       {isActive && (
@@ -86,18 +90,31 @@ export default function Navbar() {
 
             {/* User Menu */}
             <div className="flex items-center gap-4">
+              {/* Theme Toggle */}
+              <button
+                onClick={toggleTheme}
+                className="p-2 rounded-xl hover:bg-gray-100/80 dark:hover:bg-gray-800/80 transition-colors"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? (
+                  <FiSun className="h-5 w-5 text-yellow-500" />
+                ) : (
+                  <FiMoon className="h-5 w-5 text-gray-700" />
+                )}
+              </button>
+
               {/* Desktop User Menu */}
               <div className="hidden lg:block relative">
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100/80 transition-all duration-200"
+                  className="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100/80 dark:hover:bg-gray-800/80 transition-all duration-200"
                 >
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 flex items-center justify-center shadow-md">
                     <FiUser className="h-5 w-5 text-white" />
                   </div>
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-gray-900">{user?.name}</p>
-                    <p className="text-xs text-gray-500">View profile</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{user?.name}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">View profile</p>
                   </div>
                 </button>
 
@@ -107,7 +124,7 @@ export default function Navbar() {
                       className="fixed inset-0 z-10"
                       onClick={() => setIsDropdownOpen(false)}
                     />
-                    <div className="absolute right-0 z-20 mt-2 w-64 origin-top-right rounded-2xl bg-white/95 backdrop-blur-xl shadow-2xl ring-1 ring-black/5 overflow-hidden">
+                    <div className="absolute right-0 z-20 mt-2 w-64 origin-top-right rounded-2xl bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-2xl ring-1 ring-black/5 dark:ring-white/5 overflow-hidden">
                       <div className="p-4 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600">
                         <div className="flex items-center gap-3">
                           <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
@@ -136,12 +153,12 @@ export default function Navbar() {
               {/* Mobile menu button */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl hover:bg-gray-100/80 transition-colors"
+                className="lg:hidden p-2 rounded-xl hover:bg-gray-100/80 dark:hover:bg-gray-800/80 transition-colors"
               >
                 {isMobileMenuOpen ? (
-                  <FiX className="h-6 w-6 text-gray-700" />
+                  <FiX className="h-6 w-6 text-gray-700 dark:text-gray-300" />
                 ) : (
-                  <FiMenu className="h-6 w-6 text-gray-700" />
+                  <FiMenu className="h-6 w-6 text-gray-700 dark:text-gray-300" />
                 )}
               </button>
             </div>
@@ -150,7 +167,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-gray-200/50 bg-white/95 backdrop-blur-xl">
+          <div className="lg:hidden border-t border-gray-200/50 dark:border-gray-700/50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl">
             <div className="px-4 py-4 space-y-1">
               {navigation.map((item) => {
                 const isActive = pathname === item.href;
@@ -162,7 +179,7 @@ export default function Navbar() {
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                       isActive
                         ? 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                   >
                     <item.icon className="h-5 w-5" />
@@ -170,14 +187,15 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-              <div className="pt-4 mt-4 border-t border-gray-200">
+              <div className="pt-4 mt-4 border-t border-gray-200 dark:border-gray-700 space-y-2">
                 <div className="px-4 py-3">
-                  <p className="text-sm font-semibold text-gray-900">{user?.name}</p>
-                  <p className="text-xs text-gray-500">{user?.email}</p>
+                  <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{user?.name}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{user?.email}</p>
                 </div>
+
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                  className="flex w-full items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors"
                 >
                   <FiLogOut className="h-5 w-5" />
                   Sign out

@@ -6,6 +6,6 @@ export default function LoadingSpinner({ size = 'medium' }: { size?: 'small' | '
   };
 
   return (
-    <div className={`animate-spin rounded-full border-2 border-gray-300 border-t-blue-600 ${sizeClasses[size]}`}></div>
+    <div className={`animate-spin rounded-full border-2 border-gray-300 dark:border-gray-600 border-t-blue-600 dark:border-t-blue-400 ${sizeClasses[size]}`}></div>
   );
 }

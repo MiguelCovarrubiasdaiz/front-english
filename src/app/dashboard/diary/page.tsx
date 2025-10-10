@@ -186,8 +186,8 @@ export default function DiaryPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Diario en Inglés</h1>
-          <p className="text-gray-600">Escribe diariamente para mejorar tu expresión escrita</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Diario en Inglés</h1>
+          <p className="text-gray-600 dark:text-gray-400">Escribe diariamente para mejorar tu expresión escrita</p>
         </div>
         <div className="flex space-x-3">
           <Button variant="secondary" onClick={handleExportPDF}>
@@ -202,17 +202,8 @@ export default function DiaryPage() {
       </div>
 
       {/* Search and Filter */}
-      <div className="bg-white p-4 rounded-lg shadow">
+      <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="relative">
-            <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <Input
-              placeholder="Buscar en entradas..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
-            />
-          </div>
 
           <Input
             label="Desde"
@@ -239,13 +230,13 @@ export default function DiaryPage() {
       {/* Entries List */}
       <div className="space-y-4">
         {filteredEntries.map((entry) => (
-          <div key={entry.id} className="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow group">
+          <div key={entry.id} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow hover:shadow-md transition-shadow group">
             <div className="flex items-start justify-between mb-4">
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
                   {entry.title || `Entrada del ${format(new Date(entry.entryDate), 'dd/MM/yyyy')}`}
                 </h3>
-                <div className="flex items-center space-x-4 text-sm text-gray-500">
+                <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
                   <span>📅 {format(new Date(entry.entryDate), 'dd/MM/yyyy')}</span>
                   <span>📝 {entry.wordCount} palabras</span>
                   <span>🕐 {format(new Date(entry.updatedAt), 'HH:mm')}</span>
@@ -271,7 +262,7 @@ export default function DiaryPage() {
             </div>
 
             <div className="prose prose-sm max-w-none">
-              <p className="text-gray-700 line-clamp-3">
+              <p className="text-gray-700 dark:text-gray-300 line-clamp-3">
                 {entry.content.length > 200
                   ? `${entry.content.substring(0, 200)}...`
                   : entry.content
@@ -295,9 +286,9 @@ export default function DiaryPage() {
 
       {filteredEntries.length === 0 && (
         <div className="text-center py-12">
-          <FiBook className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No hay entradas</h3>
-          <p className="text-gray-500 mb-4">Comienza escribiendo tu primera entrada en inglés</p>
+          <FiBook className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-600 mb-4" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">No hay entradas</h3>
+          <p className="text-gray-500 dark:text-gray-400 mb-4">Comienza escribiendo tu primera entrada en inglés</p>
           <Button onClick={handleCreateEntry}>
             <FiPlus className="mr-2 h-4 w-4" />
             Escribir primera entrada
@@ -332,26 +323,26 @@ export default function DiaryPage() {
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Contenido
               </label>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {formData.content.split(/\s+/).filter(word => word.length > 0).length} palabras
               </span>
             </div>
             <textarea
               value={formData.content}
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               rows={12}
               placeholder="Write your thoughts in English here... Try to write at least 5-10 lines daily."
               required
             />
           </div>
 
-          <div className="bg-blue-50 p-4 rounded-lg">
-            <h4 className="text-sm font-medium text-blue-900 mb-2">💡 Tips para escribir:</h4>
-            <ul className="text-sm text-blue-800 space-y-1">
+          <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+            <h4 className="text-sm font-medium text-blue-900 dark:text-blue-300 mb-2">💡 Tips para escribir:</h4>
+            <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
               <li>• Escribe sobre tu día de trabajo en tecnología</li>
               <li>• Describe problemas técnicos que resolviste</li>
               <li>• Explica conceptos que aprendiste</li>

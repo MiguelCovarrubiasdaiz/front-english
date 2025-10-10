@@ -14,6 +14,7 @@ interface VocabularyWord {
   id: number;
   word: string;
   definition: string;
+  definitionEnglish?: string;
   context?: string;
   exampleSentenceEnglish?: string;
   exampleSentenceSpanish?: string;
@@ -27,6 +28,7 @@ interface VocabularyWord {
 interface WordFormData {
   word: string;
   definition: string;
+  definitionEnglish: string;
   exampleSentenceEnglish: string;
   exampleSentenceSpanish: string;
   difficultyLevel: string;
@@ -62,6 +64,7 @@ export default function VocabularyPage() {
   const [formData, setFormData] = useState<WordFormData>({
     word: '',
     definition: '',
+    definitionEnglish: '',
     exampleSentenceEnglish: '',
     exampleSentenceSpanish: '',
     difficultyLevel: '3'
@@ -109,6 +112,7 @@ export default function VocabularyPage() {
     setFormData({
       word: '',
       definition: '',
+      definitionEnglish: '',
       exampleSentenceEnglish: '',
       exampleSentenceSpanish: '',
       difficultyLevel: '3'
@@ -121,6 +125,7 @@ export default function VocabularyPage() {
     setFormData({
       word: word.word,
       definition: word.definition,
+      definitionEnglish: word.definitionEnglish || '',
       exampleSentenceEnglish: word.exampleSentenceEnglish || '',
       exampleSentenceSpanish: word.exampleSentenceSpanish || '',
       difficultyLevel: word.difficultyLevel.toString()
@@ -209,14 +214,14 @@ export default function VocabularyPage() {
   return (
     <div className="space-y-8">
       {/* Header with gradient */}
-      <div className="relative overflow-hidden bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-xl border border-white/20">
+      <div className="relative overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl p-8 shadow-xl border border-white/20 dark:border-gray-700/20">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-5" />
         <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
               Vocabulario
             </h1>
-            <p className="text-gray-600">Gestiona tu vocabulario técnico con sistema de repaso espaciado</p>
+            <p className="text-gray-600 dark:text-gray-300">Gestiona tu vocabulario técnico con sistema de repaso espaciado</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {reviewWords.length > 0 && (
@@ -246,23 +251,23 @@ export default function VocabularyPage() {
       </div>
 
       {/* Search and Filter */}
-      <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/20">
+      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/20 dark:border-gray-700/20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="relative">
-            <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+            <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 h-5 w-5" />
             <input
               type="text"
               placeholder="Buscar palabras..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-600 focus:ring-0 transition-colors"
+              className="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:border-purple-600 focus:ring-0 transition-colors placeholder-gray-400 dark:placeholder-gray-500"
             />
           </div>
 
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-600 focus:ring-0 transition-colors"
+            className="px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:border-purple-600 focus:ring-0 transition-colors"
           >
             <option value="all">Todas</option>
             <option value="learning">Aprendiendo</option>
@@ -282,7 +287,7 @@ export default function VocabularyPage() {
       {/* Words Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredWords.map((word) => (
-          <div key={word.id} className="group relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/20 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
+          <div key={word.id} className="group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
             {/* Gradient overlay on hover */}
             <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-purple-600/5 to-pink-600/5 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300" />
 
@@ -309,39 +314,39 @@ export default function VocabularyPage() {
                 <div className="opacity-0 group-hover:opacity-100 flex gap-2 transition-opacity duration-200">
                   <button
                     onClick={() => handleEditWord(word)}
-                    className="p-2 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition-colors"
+                    className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/60 transition-colors"
                   >
                     <FiEdit className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => handleDeleteWord(word.id)}
-                    className="p-2 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition-colors"
+                    className="p-2 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-900/60 transition-colors"
                   >
                     <FiTrash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <p className="text-gray-700 mb-4 leading-relaxed">{word.definition}</p>
+              <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">{word.definition}</p>
 
               {(word.exampleSentenceEnglish || word.exampleSentenceSpanish) && (
                 <div className="space-y-3 mb-4">
                   {word.exampleSentenceEnglish && (
-                    <div className="relative overflow-hidden bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-xl border-l-4 border-blue-500">
-                      <strong className="text-blue-700 font-semibold">🇬🇧 English:</strong>
-                      <p className="text-gray-700 mt-1 text-sm leading-relaxed">{word.exampleSentenceEnglish}</p>
+                    <div className="relative overflow-hidden bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-4 rounded-xl border-l-4 border-blue-500">
+                      <strong className="text-blue-700 dark:text-blue-400 font-semibold">🇬🇧 English:</strong>
+                      <p className="text-gray-700 dark:text-gray-300 mt-1 text-sm leading-relaxed">{word.exampleSentenceEnglish}</p>
                     </div>
                   )}
                   {word.exampleSentenceSpanish && (
-                    <div className="relative overflow-hidden bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-xl border-l-4 border-green-500">
-                      <strong className="text-green-700 font-semibold">🇪🇸 Español:</strong>
-                      <p className="text-gray-700 mt-1 text-sm leading-relaxed">{word.exampleSentenceSpanish}</p>
+                    <div className="relative overflow-hidden bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-xl border-l-4 border-green-500">
+                      <strong className="text-green-700 dark:text-green-400 font-semibold">🇪🇸 Español:</strong>
+                      <p className="text-gray-700 dark:text-gray-300 mt-1 text-sm leading-relaxed">{word.exampleSentenceSpanish}</p>
                     </div>
                   )}
                 </div>
               )}
 
-              <div className="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-gray-200">
+              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 pt-4 border-t border-gray-200 dark:border-gray-700">
                 <span className="flex items-center gap-1">
                   <FiRefreshCw className="h-3 w-3" />
                   {word.timesReviewed} veces
@@ -360,9 +365,9 @@ export default function VocabularyPage() {
 
       {filteredWords.length === 0 && (
         <div className="text-center py-12">
-          <FiBook className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No hay palabras</h3>
-          <p className="text-gray-500">Comienza agregando tu primera palabra de vocabulario</p>
+          <FiBook className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500 mb-4" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">No hay palabras</h3>
+          <p className="text-gray-500 dark:text-gray-400">Comienza agregando tu primera palabra de vocabulario</p>
         </div>
       )}
 
@@ -383,40 +388,53 @@ export default function VocabularyPage() {
           />
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Definición
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Definición en Español
             </label>
             <textarea
               value={formData.definition}
               onChange={(e) => setFormData({ ...formData, definition: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              rows={3}
-              placeholder="Explicación del significado..."
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500"
+              rows={2}
+              placeholder="Explicación del significado en español..."
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Definición en Inglés (opcional)
+            </label>
+            <textarea
+              value={formData.definitionEnglish}
+              onChange={(e) => setFormData({ ...formData, definitionEnglish: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500"
+              rows={2}
+              placeholder="Definition in English..."
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Frase de ejemplo en inglés (opcional)
             </label>
             <textarea
               value={formData.exampleSentenceEnglish}
               onChange={(e) => setFormData({ ...formData, exampleSentenceEnglish: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500"
               rows={2}
               placeholder="ej: The function runs asynchronously in the background..."
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Frase de ejemplo en español (opcional)
             </label>
             <textarea
               value={formData.exampleSentenceSpanish}
               onChange={(e) => setFormData({ ...formData, exampleSentenceSpanish: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500"
               rows={2}
               placeholder="ej: La función se ejecuta de forma asíncrona en segundo plano..."
             />
@@ -449,8 +467,8 @@ export default function VocabularyPage() {
       >
         {reviewWords[currentReviewIndex] && (
           <div className="text-center space-y-6">
-            <div className="bg-blue-50 p-8 rounded-lg">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <div className="bg-blue-50 dark:bg-blue-900/20 p-8 rounded-lg">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
                 {reviewWords[currentReviewIndex].word}
               </h2>
 
@@ -460,29 +478,29 @@ export default function VocabularyPage() {
                 </Button>
               ) : (
                 <div className="space-y-4">
-                  <p className="text-lg text-gray-700">
+                  <p className="text-lg text-gray-700 dark:text-gray-300">
                     {reviewWords[currentReviewIndex].definition}
                   </p>
 
                   {(reviewWords[currentReviewIndex].exampleSentenceEnglish || reviewWords[currentReviewIndex].exampleSentenceSpanish) && (
                     <div className="space-y-3">
                       {reviewWords[currentReviewIndex].exampleSentenceEnglish && (
-                        <div className="bg-white p-4 rounded border-l-4 border-blue-500 text-left">
-                          <strong className="text-blue-900">🇬🇧 English:</strong>
-                          <p className="text-gray-700 mt-1">{reviewWords[currentReviewIndex].exampleSentenceEnglish}</p>
+                        <div className="bg-white dark:bg-gray-700 p-4 rounded border-l-4 border-blue-500 text-left">
+                          <strong className="text-blue-900 dark:text-blue-400">🇬🇧 English:</strong>
+                          <p className="text-gray-700 dark:text-gray-300 mt-1">{reviewWords[currentReviewIndex].exampleSentenceEnglish}</p>
                         </div>
                       )}
                       {reviewWords[currentReviewIndex].exampleSentenceSpanish && (
-                        <div className="bg-white p-4 rounded border-l-4 border-green-500 text-left">
-                          <strong className="text-green-900">🇪🇸 Español:</strong>
-                          <p className="text-gray-700 mt-1">{reviewWords[currentReviewIndex].exampleSentenceSpanish}</p>
+                        <div className="bg-white dark:bg-gray-700 p-4 rounded border-l-4 border-green-500 text-left">
+                          <strong className="text-green-900 dark:text-green-400">🇪🇸 Español:</strong>
+                          <p className="text-gray-700 dark:text-gray-300 mt-1">{reviewWords[currentReviewIndex].exampleSentenceSpanish}</p>
                         </div>
                       )}
                     </div>
                   )}
 
                   <div className="pt-4">
-                    <p className="text-sm text-gray-600 mb-4">¿Qué tan bien la recordaste?</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">¿Qué tan bien la recordaste?</p>
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
                       {confidenceOptions.map((option) => (
                         <Button
